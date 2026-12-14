@@ -2,42 +2,15 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0b0b12" />
-    <meta name="description" content="w-Crew — the group chat your crew already has, with the ajo, the dues and the calendar inside it." />
-    <title>w-Crew</title>
-    <link rel="manifest" href="./manifest.webmanifest" />
-    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-    <!-- iOS ignores the manifest for Add to Home Screen and reads these. -->
-    <link rel="apple-touch-icon" href="./icon-192.png" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="w-Crew" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <style>
-      html { background: #0b0b12; }
-      #root:empty::after {
-        content: 'Loading…'; display: block; padding: 4rem 0; text-align: center;
-        font: 500 0.875rem/1.5 system-ui, sans-serif; color: #8b8b9e;
-      }
-    </style>
-    <meta property="og:image" content="https://bolt.new/static/og_default.png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>w-Crew — money, moments & calls for your crew</title>
+    <meta property="og:image" content="https://bolt.new/static/og_default.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://bolt.new/static/og_default.png" />
   </head>
   <body>
     <div id="root"></div>
-    <noscript><p style="padding:2rem;font:1rem/1.6 system-ui,sans-serif">w-Crew does all its work in your browser, so it needs JavaScript enabled.</p></noscript>
     <script type="module" src="/src/main.tsx"></script>
-    <script>
-      // Registered after load so it never competes with the first paint.
-      // Guarded because a service worker needs a secure origin, and
-      // file:// or an http preview would throw here.
-      if ('serviceWorker' in navigator && location.protocol === 'https:') {
-        window.addEventListener('load', function () {
-          navigator.serviceWorker.register('./sw.js').catch(function () {});
-        });
-      }
-    </script>
   </body>
 </html>
